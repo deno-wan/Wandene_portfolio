@@ -1,6 +1,6 @@
 /*=============== GOOGLE FONTS ===============*/
 
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@900;1,100..900&family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Poppins:wght@300;400;500;600;700&display=swap');
 
 /*=============== VARIABLES CSS ===============*/
 :root {
@@ -29,39 +29,97 @@
   --smaller-font-size: 0.875rem;
 
   /*========== Font weight ==========*/
-  --weight-300: ;
-  --weight-400: ;
-  --weight-500: ;
-  --weight-600: ;
-  --weight-700: ;
-  --weight-900: ;
+  --weight-300: 300;
+  --weight-400: 400;
+  --weight-500: 500;
+  --weight-600: 600;
+  --weight-700: 700;
+  --weight-900: 900;
 
   /*========== Transition ==========*/
-  --transition: ;
+  --transition: cubic-bezier(0.05, 0.2, 0.1, 1);
 
   /*========== Border Radius ==========*/
-  --radius: ;
+  --radius: .5rem;
 
   /*========== z index ==========*/
-  --z-tooltip: ;
-  --z-fixed: ;
+  --z-tooltip: 10;
+  --z-fixed: 100;
 }
 
 /* Responsive typography */
 @media screen and (max-width: 992px) {
   :root {
-    --h2-font-size: ;
-    --h3-font-size: ;
-    --normal-font-size: ;
-    --small-font-size: ;
-    --smaller-font-size: ;
+    --big-font-size: 3.5rem;
+    --h2-font-size: 1.5rem;
+    --h3-font-size: 1.25rem;
+    --normal-font-size: 1rem;
+    --small-font-size: 0.875rem;
+    --smaller-font-size: 0.8125rem;
   }
 }
 
 /*=============== BASE ===============*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
+input,
+textarea,
+body {
+  color: var(--text-color);
+  font-family: var(--body-font);
+  font-size: var(--normal-font-size);
+  font-weight: var(--weight-300);
+}
+body {
+  background-color: var(--body-color);
+}
+
+h1,h2,h3 {
+  color: var(--title-color);
+  font-weight: var(--weight-700);
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+p {
+  line-height: 1.67em;
+}
+
+img {
+  max-width: 100%;
+}
+
+textarea, input {
+  background-color: none;
+  border: none;
+  outline: none;
+
+}
 /*=============== REUSABLE CSS CLASSES ===============*/
+.container {
+  max-width: 1260px;
+  margin-inline: auto;
+  padding-inline: 0.75rem;
+}
 
+.grid {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.section {
+  padding-block: 8rem;
+}
 /*=============== HEADER & NAV ===============*/
 
 /* Active link */
@@ -69,9 +127,56 @@
 /* Change background header */
 
 /*=============== HOME ===============*/
+.home {
+ /* min-height: 100vh;
+  display: flex;
+  align-items: center;*/
+  padding-block: 16rem 9rem;
+}
 
+.home__container {
+  /*width: 100%;*/
+  grid-template-columns: 7fr 5fr;
+  align-items: center;
+}
+
+.home__subtitle {
+  font-size: var(--small-font-size);
+  font-weight: var(--weight-400);
+  letter-spacing: 0.25rem;
+  display: block;
+  margin-bottom: 1.25rem;
+}
+
+.home__title {
+  font-family: var(--second-font);
+  font-size: var(--big-font-size);
+  font-weight: var(--weight-900); 
+  /*line-height: 1.12; */
+}
+
+.home__title span {
+  color: var(--first-color);
+  display: block;
+}
+
+.home__img {
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  border: 0.75rem solid var(--container-color);
+  margin-left: auto;
+}
 /*=============== ABOUT ===============*/
 
+.about{
+  background-color: var(--container-color);
+}
+.about__container {
+  grid-template-columns: 5fr 7fr;
+  align-items: center;
+  column-gap: 4rem;
+}
 /* Active tab */
 
 /*=============== SERVICES ===============*/
@@ -98,9 +203,33 @@
 
 /* For medium devices */
 @media screen and (max-width: 768px) {
+  .home {
+    padding-block: 7rem 4rem;
+  }
+
+  .home__container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .home__title {
+    font-size: clamp(2.5rem, 8vw, 3.5rem);
+  }
+
+  .home__img {
+    width: min(100%, 300px);
+    margin-inline: auto;
+  }
 }
 
 @media screen and (max-width: 576px) {
+  .home__subtitle {
+    letter-spacing: 0.15rem;
+  }
+
+  .home__title {
+    font-size: clamp(2.25rem, 10vw, 3rem);
+  }
 }
 
 /* For small devices */
