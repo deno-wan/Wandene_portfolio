@@ -35,7 +35,7 @@
       </section>
 
       <!--=============== ABOUT ===============-->
-      <section class="about section" id="about"></section>
+      <section class="about section" id="about">
         <div class="about__container container grid">
           <img src="assets/img/about.jpg" alt="About Denis Wan" class="about__img">
 
@@ -44,14 +44,14 @@
             <p class="about__description">I am a passionate website developer based in Kenya, with experience in creating dynamic and user-friendly websites.</p>
 
             <div class="tabs__btns">
-              <span class="tabs__btn tab__active">Main Skills</span>
-              <span class="tabs__btn">Award</span>
-              <span class="tabs__btn">Experience</span>
-              <span class="tabs__btn">Education & Certification</span>
+              <span class="tabs__btn tab__active" data-target="#skills">Main Skills</span>
+              <span class="tabs__btn" data-target="#award">Award</span>
+              <span class="tabs__btn" data-target="#experience">Experience</span>
+              <span class="tabs__btn" data-target="#education">Education & Certification</span>
             </div>
 
             <div class="tabs__content">
-              <div class="tabs__item tab__active">
+              <div class="tabs__item tab__active" data-content id="skills">
                 <div class="tabs__data grid">
                   <p class="tabs__description"><span>User experience design</span> - UI/UX <span>delight the user and make it work.</span></p>
 
@@ -61,17 +61,17 @@
                 </div>
               </div>
 
-              <div class="tabs__item">
+              <div class="tabs__item" data-content id="award">
                 <div class="tabs__data grid">
                   <p class="tabs__description"><span>Awwwards.com</span> - Winner <span>2019 - 2020</span></p>
 
-                  <p class="tabs__description"><span> CSS design Awards</span> - Winner<span>2022 - 2024</span></p>
+                  <p class="tabs__description"><span> CSS design Award</span> - Winner<span>2022 - 2024</span></p>
 
                   <p class="tabs__description"><span>interaction design</span>- site of the day<span>2025 - present</span></p>
                 </div>
               </div>
 
-              <div class="tabs__item">
+              <div class="tabs__item" data-content id="experience">
                 <div class="tabs__data grid">
                   <p class="tabs__description"><span>front end engineer</span> - gooogle <span>2019 - 2020</span></p>
 
@@ -81,7 +81,7 @@
                 </div>
               </div>
 
-              <div class="tabs__item">
+              <div class="tabs__item" data-content id="education">
                 <div class="tabs__data grid">
                   <p class="tabs__description"><span>BSc in CSE</span> - NIBS <span>2019 - 2020</span></p>
 
@@ -93,7 +93,7 @@
             </div>
           </div>
         </div>
-
+      </section>
 
       <!--=============== SERVICES ===============-->
       <section class="services section" id="services"></section>
