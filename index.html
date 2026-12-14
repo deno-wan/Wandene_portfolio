@@ -216,7 +216,66 @@
       </section>
 
       <!--=============== CONTACT ===============-->
-      <section class="contact section" id="contact"></section>
+      <section class="contact section" id="contact">
+        <div class="contact__container container grid">
+          <div class="contact__content">
+            <h2 class="section__title">Hire Me</h2>
+            <p class="contact__description">
+              I am available for freelance work. Connect with me via phone:
+              <a href="tel:+254700879208">+254700879208</a> or email:
+              <a href="mailto:dgitau041@gmail.com">dgitau041@gmail.com</a>
+            </p>
+
+            <form action="" class="contact__form" id="contact-form">
+              <div class="contact__form-input">
+                <input 
+                type="text" 
+                name="name" 
+                placeholder="Your name *" 
+                class="contact__input"
+                id="contact-name"
+                />
+              </div>
+
+              <div class="contact__form-input">
+                <input 
+                type="email" 
+                name="email" 
+                placeholder="Your E-mail" 
+                class="contact__input"
+                id="contact-email"
+                />
+              </div>
+
+              <div class="contact__form-input">
+                <input 
+                type="text" 
+                name="subject" 
+                placeholder="Write a Subject" 
+                class="contact__input"
+                id="contact-subject"
+                />
+              </div>
+
+              <div class="contact__form-input">
+                <textarea 
+                name="message" 
+                id="contact-message"
+                class="contact__input textarea"
+                placeholder="Your Message"
+                ></textarea>
+              </div>
+
+              <input type="submit" value="submit" class="btn" />
+
+              <p class="error_message" id="error-message"></p>
+
+            </form>
+          </div>
+
+          <img src="assets/img/contact.jpg" alt="" class="contact__img" />
+        </div>
+      </section>
     </main>
 
     <!--=============== FOOTER ===============-->
@@ -225,7 +284,8 @@
     <!--=============== SCROLL UP ===============-->
 
     <!--=============== EMAIL JS ===============-->
-    <script src=""></script>
+        <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
+
 
     <!--=============== MAIN JS ===============-->
     <script src="assets/js/main.js"></script>

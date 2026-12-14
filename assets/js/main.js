@@ -35,4 +35,30 @@ const tabs = document.querySelectorAll('[data-target]'),
         });
       });
 /*=============== CONTACT FORM =============== */
- 
+ const contactForm = document.getElementById('contact-form'),
+  contactName = document.getElementById('contact-name'),
+  contactEmail = document.getElementById('contact-email'),
+  contactSubject = document.getElementById('contact-subject'),
+  contactMessage = document.getElementById('contact-message'),
+  errorMessage = document.getElementById('error-message');
+
+const sendEmail = (e) => {
+  e.preventDefault();
+
+    //check if the field has a value
+    if (
+      contactName.value === '' ||
+      contactEmail.value === '' ||
+      contactSubject.value === '' ||
+      contactMessage.value === ''
+    ) {
+      // show message
+      errorMessage.textContent = 'Write all the input fields'
+    }
+
+    else {
+      
+    }
+};
+
+contactForm.addEventListener('submit', sendEmail);
