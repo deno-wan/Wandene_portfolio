@@ -403,7 +403,7 @@ textarea, input {
   font-weight: var(--weight-500);
 }
 
-.contact_form{
+.contact__form{
   position: relative;
 }
 
@@ -421,7 +421,7 @@ textarea, input {
   resize: none;
 }
 
-.error__message {
+.error_message {
   position: absolute;
   bottom: -12%;
   left: 0;
@@ -429,6 +429,9 @@ textarea, input {
   font-weight: var(--weight-400);
 }
 
+.color-first {
+  color: var(--first-color);
+}
 /*=============== FOOTER ===============*/
 
 /*=============== SCROLL UP ===============*/

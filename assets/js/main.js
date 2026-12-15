@@ -45,20 +45,54 @@ const tabs = document.querySelectorAll('[data-target]'),
 const sendEmail = (e) => {
   e.preventDefault();
 
-    //check if the field has a value
-    if (
-      contactName.value === '' ||
-      contactEmail.value === '' ||
-      contactSubject.value === '' ||
-      contactMessage.value === ''
-    ) {
-      // show message
-      errorMessage.textContent = 'Write all the input fields'
-    }
+  if (
+    contactName.value.trim() === '' ||
+    contactEmail.value.trim() === '' ||
+    contactSubject.value.trim() === '' ||
+    contactMessage.value.trim() === ''
+  ) {
+    errorMessage.classList.remove('color-first');
+    errorMessage.textContent = 'Write all the input fields';
+    return;
+  }
 
-    else {
-      
-    }
+  /*if (!window.emailjs) {
+    errorMessage.classList.remove('color-first');
+    errorMessage.textContent = 'Email service could not load. Please try again.';
+    return;
+  }*/
+
+  const submitButton = contactForm.querySelector('[type="submit"]');
+  submitButton.disabled = true;
+  submitButton.value = 'Sending...';
+  errorMessage.textContent = '';
+
+  emailjs.sendForm(
+    'service_5bb91ns',
+    'template_w79jbdi',
+    '#contact-form',
+    'r2K5L2M1j-Sz1Xa-V'
+  ).then(() => {
+    errorMessage.classList.add('color-first');
+    errorMessage.textContent = 'Message sent successfully 📨';
+
+    contactName.value = '';
+    contactEmail.value = '';
+    contactSubject.value = '';
+    contactMessage.value = '';
+
+    setTimeout(() => {
+      errorMessage.textContent = '';
+      errorMessage.classList.remove('color-first');
+    }, 5000);
+  }).catch((error) => {
+    console.error('EmailJS send failed:', error);
+    errorMessage.classList.remove('color-first');
+    errorMessage.textContent = 'Message could not be sent. Please try again.';
+  }).finally(() => {
+    submitButton.disabled = false;
+    submitButton.value = 'submit';
+  });
 };
 
 contactForm.addEventListener('submit', sendEmail);
